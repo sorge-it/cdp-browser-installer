@@ -1,0 +1,14 @@
+{
+    "$schema": "https://context7.com/schema/context7.json",
+    "projectTitle": "cdp-browser-installer",
+    "description": "Installs matching chrome-headless-shell and ChromeDriver for PHP browser tests, pinned to one Chrome for Testing version and SHA-256-checked, on glibc Linux and macOS. No Node.",
+    "folders": [],
+    "excludeFolders": [".github", "demo", "docker", "tests", "vendor", "works-with"],
+    "excludeFiles": ["CHANGELOG.md"],
+    "rules": [
+        "Install with composer require --dev sorge-it/cdp-browser-installer; run vendor/bin/cdp-browser pin VERSION once and commit the pin file .chrome-version, then run vendor/bin/cdp-browser install in each checkout, container and CI run.",
+        "Get the paths with vendor/bin/cdp-browser path chrome-headless-shell and path chromedriver, or in PHP with Installer::fromEnvironment(getenv())->binaries(Pin::FILE, Platform::current())->path(Binary::ChromeHeadlessShell); a WebDriver tool needs both paths, a CDP tool only the browser.",
+        "Start each binary from the path that path prints, not through a symbolic link; where the sandbox fails with No usable sandbox!, as on Ubuntu 23.10 and later and in most containers, add --no-sandbox yourself.",
+        "On Alpine and other musl systems, Chrome for Testing does not start: set CDP_BROWSER_CHROME and CDP_BROWSER_CHROMEDRIVER to the system's chromium and chromedriver, such as /usr/bin/chromium and /usr/bin/chromedriver, and start the browser with --headless."
+    ]
+}
